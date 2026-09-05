@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волонтерское движение | ДоброДесант</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fff5f0 0%, #ffece5 100%);
+            color: #2d2a2a;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #ffb6a3;
+            padding-bottom: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            cursor: pointer;
+        }
+
+        .logo-svg {
+            width: 80px;
+            height: 80px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: #c13b1b;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: #e67e4a;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #b33b1a;
+            border: 1px solid #ffccbc;
+        }
+
+            .action-btn.liked {
+                background: #ff4d6d;
+                color: white;
+            }
+
+            .action-btn.support.active-support {
+                background: #2b7a4b;
+                color: white;
+            }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+            align-items: flex-end;
+            background: #fff3ef;
+            padding: 18px 20px;
+            border-radius: 40px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+            .filter-group label {
+                font-weight: 600;
+                font-size: 0.8rem;
+                color: #b3512e;
+            }
+
+        select, input[type="date"] {
+            background: white;
+            border: 1px solid #ffcdbc;
+            padding: 8px 14px;
+            border-radius: 32px;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .reset-filters {
+            background: #e2bbb0;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 10px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.2rem;
+            transition: transform 0.2s;
+            border: 1px solid #ffded2;
+        }
+
+            .event-card:hover {
+                transform: translateY(-5px);
+            }
+
+        .event-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #c4451e;
+            margin-bottom: 10px;
+        }
+
+        .event-date {
+            display: inline-block;
+            background: #ffe6dd;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+        }
+
+        .event-type {
+            background: #ffede3;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            width: fit-content;
+            margin-bottom: 12px;
+        }
+
+        .event-desc {
+            margin: 12px 0 18px;
+            color: #5a3e32;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .like-card-btn, .support-card-btn {
+            background: #faf0eb;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 36px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+            .like-card-btn.liked-active {
+                background: #ff4d6d;
+                color: white;
+            }
+
+            .support-card-btn.supported-active {
+                background: #2b7a4b;
+                color: white;
+            }
+
+        .stats {
+            margin-top: 40px;
+            background: #fff5f0;
+            padding: 14px 22px;
+            border-radius: 60px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .empty-msg {
+            text-align: center;
+            padding: 50px;
+            color: #b77b60;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.75rem;
+            color: #b58771;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 1.2rem;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .reset-filters {
+                margin-left: 0;
+                margin-top: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-area" id="animatedLogoTrigger">
+                <div class="logo-svg">
+                    <svg width="80" height="80" viewBox="0 0 100 100">
+                        <g id="hand-heart">
+                            <path d="M32 68 L28 58 C26 52 34 46 42 48 L55 52 C62 54 68 60 66 68 L64 78 L52 82 L42 78 L32 68Z" fill="#F2C4A0" stroke="#C27E4A" stroke-width="1.5" />
+                            <path d="M28 58 L22 52 L26 45 L33 48 L30 56Z" fill="#F0BC8C" stroke="#C27E4A" stroke-width="1" />
+                            <path d="M66 68 L74 62 L70 54 L63 58 L64 68Z" fill="#F0BC8C" stroke="#C27E4A" stroke-width="1" />
+                            <path id="heartPulsePath" d="M50 54 C44 48 36 48 36 56 C36 64 50 74 50 74 C50 74 64 64 64 56 C64 48 56 48 50 54Z" fill="#E34234" stroke="#A1220F" stroke-width="1.2" />
+                            
+                        </g>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>Добро</h1>
+                    <p>Волонтерское движение · Сердце в каждом деле</p>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button id="globalLikeBtn" class="action-btn">Лайк</button>
+                <button id="globalSupportBtn" class="action-btn">Поддержать проект</button>
+            </div>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label>Фильтр по дате</label>
+                <input type="date" id="dateFilterInput">
+            </div>
+            <div class="filter-group">
+                <label>Тип мероприятия</label>
+                <select id="typeFilterSelect">
+                    <option value="all">Все типы</option>
+                    <option value="Эко-волонтерство">Эко-волонтерство</option>
+                    <option value="Помощь детям">Помощь детям</option>
+                    <option value="Зоозащита">Зоозащита</option>
+                    <option value="Социальная помощь">Социальная помощь</option>
+                    <option value="Медицина">Медицина</option>
+                </select>
+            </div>
+            <button id="resetFiltersBtn" class="reset-filters">Сбросить фильтры</button>
+        </div>
+
+        <div id="eventsContainer" class="events-grid"></div>
+
+        <div class="stats">
+            <span>Лайков: <span id="totalLikesCount">0</span></span>
+            <span>Поддержка: <span id="totalSupportCount">0</span></span>
+            <span>Мероприятий: <span id="visibleEventsCount">0</span></span>
+        </div>
+        <footer>Ваше участие меняет мир</footer>
+    </div>
+
+    <script>
+        const eventsData = [
+            { id: 1, title: "Чистый лес - 2025", date: "2025-06-15", type: "Эко-волонтерство", description: "Субботник в лесопарке, сбор отходов, посадка саженцев." },
+            { id: 2, title: "Подари улыбку детям", date: "2025-06-22", type: "Помощь детям", description: "Мастер-класс и анимация в детском доме." },
+            { id: 3, title: "Помощь приюту Хвостики", date: "2025-07-05", type: "Зоозащита", description: "Уборка вольеров, выгул собак." },
+            { id: 4, title: "День пожилого человека", date: "2025-07-18", type: "Социальная помощь", description: "Помощь ветеранам." },
+            { id: 5, title: "Марафон доноров", date: "2025-08-01", type: "Медицина", description: "Акция сдачи крови." },
+            { id: 6, title: "Эко-лекторий", date: "2025-08-10", type: "Эко-волонтерство", description: "Лекция о переработке отходов." },
+            { id: 7, title: "Фестиваль добра", date: "2025-07-28", type: "Помощь детям", description: "Фестиваль с мастер-классами." },
+            { id: 8, title: "Стерилизация животных", date: "2025-09-05", type: "Зоозащита", description: "Помощь ветеринарам." }
+        ];
+
+        function initStorage() {
+            if (localStorage.getItem('volunteer_likes_total') === null) {
+                localStorage.setItem('volunteer_likes_total', '0');
+            }
+            if (localStorage.getItem('volunteer_support_total') === null) {
+                localStorage.setItem('volunteer_support_total', '0');
+            }
+            if (localStorage.getItem('events_likes') === null) {
+                const initLikes = {};
+                const initSupport = {};
+                eventsData.forEach(ev => {
+                    initLikes[ev.id] = false;
+                    initSupport[ev.id] = false;
+                });
+                localStorage.setItem('events_likes', JSON.stringify(initLikes));
+                localStorage.setItem('events_support', JSON.stringify(initSupport));
+            }
+        }
+
+        let totalLikes = 0, totalSupports = 0;
+
+        function updateCounters() {
+            totalLikes = parseInt(localStorage.getItem('volunteer_likes_total'));
+            totalSupports = parseInt(localStorage.getItem('volunteer_support_total'));
+            document.getElementById('totalLikesCount').innerText = totalLikes;
+            document.getElementById('totalSupportCount').innerText = totalSupports;
+        }
+
+        function setEventLike(id, isLiked) {
+            let likes = JSON.parse(localStorage.getItem('events_likes'));
+            if (likes[id] === isLiked) return;
+            likes[id] = isLiked;
+            localStorage.setItem('events_likes', JSON.stringify(likes));
+            let delta = isLiked ? 1 : -1;
+            localStorage.setItem('volunteer_likes_total', totalLikes + delta);
+            updateCounters();
+            renderEvents();
+        }
+
+        function setEventSupport(id, isSupported) {
+            let support = JSON.parse(localStorage.getItem('events_support'));
+            if (support[id] === isSupported) return;
+            support[id] = isSupported;
+            localStorage.setItem('events_support', JSON.stringify(support));
+            let delta = isSupported ? 1 : -1;
+            localStorage.setItem('volunteer_support_total', totalSupports + delta);
+            updateCounters();
+            renderEvents();
+        }
+
+        function addGlobalLike() {
+            let newTotal = totalLikes + 1;
+            localStorage.setItem('volunteer_likes_total', newTotal);
+            updateCounters();
+            document.getElementById('globalLikeBtn').classList.add('liked');
+            setTimeout(() => document.getElementById('globalLikeBtn').classList.remove('liked'), 300);
+        }
+
+        function addGlobalSupport() {
+            let newTotal = totalSupports + 1;
+            localStorage.setItem('volunteer_support_total', newTotal);
+            updateCounters();
+            document.getElementById('globalSupportBtn').classList.add('active-support');
+            setTimeout(() => document.getElementById('globalSupportBtn').classList.remove('active-support'), 300);
+        }
+
+        let dateFilter = "", typeFilter = "all";
+
+        function filterEvents() {
+            let filtered = [...eventsData];
+            if (dateFilter) filtered = filtered.filter(ev => ev.date === dateFilter);
+            if (typeFilter !== "all") filtered = filtered.filter(ev => ev.type === typeFilter);
+            return filtered;
+        }
+
+        function renderEvents() {
+            const filtered = filterEvents();
+            const container = document.getElementById('eventsContainer');
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="empty-msg">Мероприятий не найдено</div>';
+                document.getElementById('visibleEventsCount').innerText = 0;
+                return;
+            }
+            const likes = JSON.parse(localStorage.getItem('events_likes'));
+            const support = JSON.parse(localStorage.getItem('events_support'));
+            let html = "";
+            filtered.forEach(ev => {
+                html += `
+                    <div class="event-card">
+                        <div class="event-title">${ev.title}</div>
+                        <div class="event-date">${ev.date}</div>
+                        <div class="event-type">${ev.type}</div>
+                        <div class="event-desc">${ev.description}</div>
+                        <div class="card-actions">
+                            <button class="like-card-btn ${likes[ev.id] ? 'liked-active' : ''}" data-id="${ev.id}">${likes[ev.id] ? 'Лайкнут' : 'Лайк'}</button>
+                            <button class="support-card-btn ${support[ev.id] ? 'supported-active' : ''}" data-id="${ev.id}">${support[ev.id] ? 'Поддержан' : 'Поддержать'}</button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            document.getElementById('visibleEventsCount').innerText = filtered.length;
+
+            document.querySelectorAll('.like-card-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    const curr = JSON.parse(localStorage.getItem('events_likes'))[id];
+                    setEventLike(id, !curr);
+                });
+            });
+            document.querySelectorAll('.support-card-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    const curr = JSON.parse(localStorage.getItem('events_support'))[id];
+                    setEventSupport(id, !curr);
+                });
+            });
+        }
+
+        // АНИМАЦИЯ СЕРДЦА
+        function setupHeartAnimation() {
+            const logo = document.getElementById('animatedLogoTrigger');
+            const heart = document.getElementById('heartPulsePath');
+            if (!heart) return;
+            let anim = null;
+            let active = false;
+
+            function animate() {
+                if (!active) return;
+                const scale = 1 + Math.sin(Date.now() / 200) * 0.12;
+                heart.style.transformOrigin = '50px 64px';
+                heart.style.transform = `scale(${scale})`;
+                anim = requestAnimationFrame(animate);
+            }
+
+            logo.addEventListener('mouseenter', () => {
+                active = true;
+                animate();
+            });
+            logo.addEventListener('mouseleave', () => {
+                active = false;
+                if (anim) cancelAnimationFrame(anim);
+                heart.style.transform = 'scale(1)';
+            });
+        }
+
+        function bindFilters() {
+            document.getElementById('dateFilterInput').addEventListener('change', (e) => {
+                dateFilter = e.target.value;
+                renderEvents();
+            });
+            document.getElementById('typeFilterSelect').addEventListener('change', (e) => {
+                typeFilter = e.target.value;
+                renderEvents();
+            });
+            document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+                dateFilter = "";
+                typeFilter = "all";
+                document.getElementById('dateFilterInput').value = "";
+                document.getElementById('typeFilterSelect').value = "all";
+                renderEvents();
+            });
+        }
+
+        function init() {
+            initStorage();
+            updateCounters();
+            bindFilters();
+            renderEvents();
+            setupHeartAnimation();
+            document.getElementById('globalLikeBtn').addEventListener('click', addGlobalLike);
+            document.getElementById('globalSupportBtn').addEventListener('click', addGlobalSupport);
+        }
+        init();
+    </script>
+</body>
+</html>
